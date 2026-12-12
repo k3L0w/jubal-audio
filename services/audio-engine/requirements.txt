@@ -1,0 +1,10 @@
+# Jubal Audio — separation engine (worker/desktop)
+# Tested set (2026-12): demucs 4.1.0, torch 2.14.x, torchaudio 2.11.x, numpy 2.2.x.
+# Bounds em vez de pins exatos para permitir resolução compatível por Python/plataforma.
+demucs>=4.0.1
+torch>=2.0
+torchaudio>=2.0
+numpy>=1.24
+
+# Dev/test only (not required in worker/desktop runtime)
+pytest>=8

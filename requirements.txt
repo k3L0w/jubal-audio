@@ -1,0 +1,6 @@
+# Jubal Audio — legacy desktop UI dependencies
+customtkinter>=5.2
+pygame>=2.5
+
+# Separation engine (Demucs) — see services/audio-engine/requirements.txt
+-r services/audio-engine/requirements.txt

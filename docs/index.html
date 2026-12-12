@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jubal Audio — separe stems no seu PC, offline</title>
+<meta name="description" content="Separe músicas em 2, 4 ou 6 stems no seu computador com Demucs. Offline, privado, sem assinatura.">
+<style>
+  :root{
+    --bg:#071018; --bg2:#130B22; --card:#121826cc; --card-solid:#121826;
+    --line:#1E2A38; --text:#E9F2F7; --muted:#9DB0BE;
+    --cyan:#00E5FF; --violet:#7C3AED; --green:#00FFCC;
+    font-family:"SF Pro Display","SF Pro Text",Inter,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(900px 500px at 15% -10%, #0A2A38 0%, transparent 60%),
+      radial-gradient(900px 600px at 90% 10%, #1B0E33 0%, transparent 60%),
+      linear-gradient(160deg, var(--bg) 0%, var(--bg2) 100%);
+    color:var(--text); min-height:100vh; line-height:1.55;
+  }
+  a{color:var(--cyan); text-decoration:none}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 24px}
+  header{display:flex; align-items:center; justify-content:space-between; padding:26px 0}
+  .brand{display:flex; align-items:center; gap:12px}
+  .brand svg{width:40px; height:40px}
+  .brand b{font-size:22px; letter-spacing:.5px; font-style:italic}
+  .badge{
+    font-size:12px; letter-spacing:.08em; text-transform:uppercase;
+    border:1px solid var(--line); border-radius:999px; padding:7px 14px;
+    color:var(--cyan); background:#0E1620;
+  }
+  .hero{padding:56px 0 28px; text-align:center}
+  .hero h1{font-size:clamp(30px,5vw,54px); line-height:1.1; margin:0 0 16px}
+  .hero h1 span{background:linear-gradient(90deg,var(--cyan),var(--violet)); -webkit-background-clip:text; background-clip:text; color:transparent}
+  .hero p{max-width:720px; margin:0 auto 26px; color:var(--muted); font-size:18px}
+  .cta{display:flex; gap:12px; justify-content:center; flex-wrap:wrap}
+  .btn{
+    display:inline-block; padding:14px 26px; border-radius:14px; font-weight:600;
+    border:1px solid var(--line); color:var(--text); background:#101823;
+    transition:transform .15s ease, border-color .15s ease;
+  }
+  .btn:hover{transform:translateY(-1px); border-color:#2C3E50}
+  .btn.primary{background:linear-gradient(90deg,#00D9F5,#00B8E6); color:#03222B; border:none}
+  .wave{display:flex; gap:5px; align-items:center; justify-content:center; height:74px; margin:38px 0 8px}
+  .wave i{display:block; width:7px; border-radius:4px; background:linear-gradient(180deg,var(--cyan),var(--violet)); opacity:.9; animation:pulse 2.4s ease-in-out infinite}
+  @keyframes pulse{0%,100%{transform:scaleY(.55)}50%{transform:scaleY(1)}}
+  section{padding:44px 0}
+  h2{font-size:26px; margin:0 0 8px}
+  .sub{color:var(--muted); margin:0 0 26px}
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px}
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:18px; padding:22px;
+    backdrop-filter:blur(6px);
+  }
+  .card h3{margin:0 0 8px; font-size:17px}
+  .card p{margin:0; color:var(--muted); font-size:15px}
+  .steps{counter-reset:step; display:grid; gap:12px}
+  .step{display:flex; gap:14px; align-items:flex-start; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px}
+  .step::before{
+    counter-increment:step; content:counter(step);
+    width:32px; height:32px; flex:0 0 32px; border-radius:50%;
+    display:grid; place-items:center; font-weight:700; color:#03222B;
+    background:linear-gradient(135deg,var(--cyan),var(--green));
+  }
+  .step p{margin:0; color:var(--muted)}
+  .honest{border-color:#3A2E12; background:#1A160Ccc}
+  .honest h3{color:#FFD37A}
+  code{background:#0C131C; border:1px solid var(--line); padding:2px 7px; border-radius:7px; font-size:.92em}
+  pre{background:#0C131C; border:1px solid var(--line); border-radius:14px; padding:16px; overflow:auto}
+  footer{border-top:1px solid var(--line); margin-top:30px; padding:26px 0; color:var(--muted); font-size:14px}
+  footer .wrap{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap}
+  @media (prefers-reduced-motion: reduce){.wave i{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="brand">
+    <svg viewBox="0 0 512 512" aria-hidden="true">
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#071018"/><stop offset="1" stop-color="#130B22"/>
+        </linearGradient>
+        <linearGradient id="g2" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#00E5FF"/><stop offset="1" stop-color="#7C3AED"/>
+        </linearGradient>
+      </defs>
+      <rect width="512" height="512" rx="112" fill="url(#g1)"/>
+      <g fill="url(#g2)">
+        <rect x="120" y="300" width="22" height="60" rx="11"/>
+        <rect x="160" y="260" width="22" height="100" rx="11"/>
+        <rect x="200" y="220" width="22" height="140" rx="11"/>
+        <rect x="240" y="180" width="22" height="180" rx="11"/>
+        <rect x="280" y="220" width="22" height="140" rx="11"/>
+        <rect x="320" y="260" width="22" height="100" rx="11"/>
+        <rect x="360" y="300" width="22" height="60" rx="11"/>
+      </g>
+    </svg>
+    <b>JUBAL</b>
+  </div>
+  <span class="badge">Desktop Local • v0.1</span>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <h1>Separe sua música em <span>6 stems</span>.<br>No seu PC. Offline.</h1>
+    <p>Jubal Audio usa Demucs para separar vocais, bateria, baixo, guitarra, teclado e outros — sem enviar seu áudio para nenhum servidor.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/k3L0w/jubal-audio/releases/latest">Baixar para Linux</a>
+      <a class="btn" href="#como-funciona">Como funciona</a>
+    </div>
+    <div class="wave" aria-hidden="true">
+      <i style="height:22px;animation-delay:0s"></i><i style="height:38px;animation-delay:.1s"></i>
+      <i style="height:56px;animation-delay:.2s"></i><i style="height:30px;animation-delay:.3s"></i>
+      <i style="height:64px;animation-delay:.15s"></i><i style="height:44px;animation-delay:.25s"></i>
+      <i style="height:18px;animation-delay:.05s"></i><i style="height:50px;animation-delay:.35s"></i>
+      <i style="height:36px;animation-delay:.2s"></i><i style="height:58px;animation-delay:.1s"></i>
+      <i style="height:26px;animation-delay:.3s"></i><i style="height:46px;animation-delay:.18s"></i>
+      <i style="height:60px;animation-delay:.08s"></i><i style="height:32px;animation-delay:.28s"></i>
+      <i style="height:48px;animation-delay:.12s"></i><i style="height:24px;animation-delay:.22s"></i>
+    </div>
+  </div>
+
+  <section>
+    <h2>Por que Jubal</h2>
+    <p class="sub">Um wedge local de verdade: controle, privacidade e custo zero por uso.</p>
+    <div class="grid">
+      <div class="card"><h3>🎚️ 2, 4 ou 6 stems</h3><p>Presets Rápido, Padrão e Qualidade. O modo 6 usa <code>htdemucs_6s</code> e separa guitarra e teclado além do básico.</p></div>
+      <div class="card"><h3>🔒 100% local</h3><p>Seu áudio não sobe para nuvem. Sem login, sem telemetria, sem assinatura.</p></div>
+      <div class="card"><h3>⚡ Cache inteligente</h3><p>O mesmo arquivo no mesmo modo é reconhecido por checksum e concluído em segundos.</p></div>
+      <div class="card"><h3>🎛️ Mixer de ensaio</h3><p>Toque, pause, mute e solo por stem, com waveform e controle de volume master.</p></div>
+      <div class="card"><h3>📦 Exporta fácil</h3><p>Abra a pasta de saída ou copie os stems para onde quiser com um clique.</p></div>
+      <div class="card"><h3>🇧🇷 PT-BR nativo</h3><p>Interface pensada para músicos brasileiros, com mensagens honestas de progresso e erro.</p></div>
+    </div>
+  </section>
+
+  <section id="demo">
+    <h2>Demo real</h2>
+    <p class="sub">Captura real do app em Linux (fluxo local). A separação real foi validada no J1 com música de 8 min 37 s em CPU.</p>
+    <div class="card" style="padding:14px">
+      <video controls muted playsinline preload="metadata" poster="demo/poster.jpg" style="width:100%;border-radius:12px;display:block;background:#000">
+        <source src="demo/jubal-demo.mp4" type="video/mp4">
+      </video>
+    </div>
+  </section>
+
+  <section id="como-funciona">
+    <h2>Como funciona</h2>
+    <p class="sub">Três passos, sem terminal no dia a dia.</p>
+    <div class="steps">
+      <div class="step"><div><strong>Instale</strong><p>Baixe o pacote, rode <code>./install.sh</code> e abra “Jubal Audio” pelo menu.</p></div></div>
+      <div class="step"><div><strong>Importe e escolha o modo</strong><p>Selecione o áudio e o preset (2/4/6 stems). A primeira execução baixa o modelo Demucs.</p></div></div>
+      <div class="step"><div><strong>Separe, ouça e exporte</strong><p>Acompanhe o timer, use mute/solo e exporte os stems para estudar ou produzir.</p></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Requisitos</h2>
+    <div class="grid">
+      <div class="card"><h3>Sistema</h3><p>Linux (testado em KDE Plasma). Python 3.10–3.12 e <code>ffmpeg</code>.</p></div>
+      <div class="card"><h3>Disco</h3><p>~5 GB para dependências e modelos, além do espaço dos stems exportados.</p></div>
+      <div class="card"><h3>Hardware</h3><p>Funciona em CPU. GPU NVIDIA opcional acelera bastante.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="card honest">
+      <h3>Expectativa honesta de desempenho</h3>
+      <p>Em CPU, a separação é pesada. No notebook de referência, uma música de 8 min 37 s levou <strong>30 min 43 s</strong> no modo 6 stems. O cache hit é instantâneo. Para testes rápidos, use clipes curtos e o preset Rápido (2 stems).</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Privacidade por padrão</h2>
+    <p class="sub">O arquivo de áudio nunca sai da sua máquina. Saída em <code>backend/output/</code>, cache local por checksum, sem upload.</p>
+  </section>
+
+  <section>
+    <h2>Download</h2>
+    <p class="sub">Pacote v0.1.0 com checksum SHA-256 e notas de release.</p>
+    <pre><code>tar -xzf jubal-audio-0.1.0.tar.gz
+cd jubal-audio-0.1.0
+./install.sh
+jubal</code></pre>
+    <div class="cta" style="justify-content:flex-start">
+      <a class="btn primary" href="https://github.com/k3L0w/jubal-audio/releases/latest">GitHub Releases</a>
+      <a class="btn" href="https://github.com/k3L0w/jubal-audio">Código-fonte</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Jubal Audio by VSH — MIT. Demucs © Meta AI Research (MIT).</span>
+    <span>Feito para músicos. Sem nuvem, sem enrolação.</span>
+  </div>
+</footer>
+
+</body>
+</html>

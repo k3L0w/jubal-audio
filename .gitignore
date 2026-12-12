@@ -1,0 +1,46 @@
+# --- Ambiente e Dependências ---
+venv/
+.venv/
+.venv-*/
+.venv-test/
+dist/
+.env
+__pycache__/
+*.py[cod]
+venv_demucs/
+
+# --- Modelos de IA (PESADOS - NÃO SUBIR) ---
+# Ignora a pasta onde o Spleeter baixa os modelos pré-treinados
+pretrained_models/
+model_storage/
+*.tar.gz
+
+# --- Dados do Projeto (PRIVADOS) ---
+# Ignora apenas o conteúdo das pastas de áudio, mas mantém as pastas no Git
+# (Isso evita que suas músicas pessoais subam para o GitHub)
+backend/input/*
+!backend/input/.gitkeep
+backend/output/*
+!backend/output/.gitkeep
+
+# --- IDE e Sistema ---
+.vscode/
+.idea/
+.DS_Store
+*.log
+
+# --- Node / Next.js (apps/web) ---
+node_modules/
+apps/web/node_modules/
+apps/web/.next/
+apps/web/.env.local
+apps/api/node_modules/
+apps/api/dist/
+.env.local
+
+# --- Terraform (GCP staging) ---
+*.tfstate
+*.tfstate.*
+.terraform/
+crash.log
+infra/google-cloud/staging/terraform.tfvars

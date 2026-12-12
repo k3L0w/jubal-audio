@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Jubal Audio
+GenericName=Separador de stems
+Comment=Separe músicas em 2, 4 ou 6 stems no seu PC, offline
+Exec=@EXEC@
+Icon=@ICON@
+Terminal=false
+Categories=AudioVideo;Audio;Music;
+Keywords=audio;stems;demucs;separacao;musica;
+StartupWMClass=Jubal Audio
